@@ -25,10 +25,9 @@ Para probarla: `python -m http.server` en esta carpeta. `build.sh` solo junta lo
 
 ## Publicar
 
-- **Con el repositorio privado: Vercel.** Importar el repositorio; `vercel.json` ya trae todo configurado. Cada `push` a `main` publica una versión nueva. El sitio pide a los buscadores que no lo muestren.
-- **Con el repositorio público: GitHub Pages.** En Settings → Pages → Source, elegir GitHub Actions y activar el `push` en `.github/workflows/deploy.yml`.
+Igual que Omnium Climb: cada `push` a `main` publica en GitHub Pages (`.github/workflows/deploy.yml`), en https://gonfreecss7.github.io/omnium-bible/. El repositorio tiene que ser público y, una sola vez, en **Settings → Pages → Source** hay que elegir **GitHub Actions**.
 
-La app instalada se actualiza sola al volver a abrirla.
+La app instalada se actualiza sola al volver a abrirla. `vercel.json` es opcional: solo sirve si algún día se publica en Vercel.
 
 ## Datos personales y versiones con derechos
 

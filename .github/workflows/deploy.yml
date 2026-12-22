@@ -1,8 +1,10 @@
-# GitHub Pages exige repositorio público en el plan gratis. Mientras sea privado, solo corre a mano.
-# Al hacerlo público: agregar "push: { branches: [main] }" en "on".
+# Igual que Omnium Climb: cada push a main publica la app en GitHub Pages.
+# Mientras el repositorio sea privado se salta, porque el plan gratis solo permite Pages en repositorios públicos.
 name: Deploy to GitHub Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +18,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
