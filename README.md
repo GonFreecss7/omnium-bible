@@ -6,8 +6,6 @@ La Biblia completa en un solo scroll, de Génesis a Apocalipsis. App web instala
 - Viaje animado hasta el versículo: la duración y la velocidad dependen de la distancia.
 - Comparación de dos versiones, resaltados, notas y 10 perfiles de color editables.
 
-**App:** https://gonfreecss7.github.io/omnium-bible/
-
 ## Instalar en el celular
 
 - **iPhone (Safari):** abrir el enlace → Compartir → *Agregar a pantalla de inicio*.
@@ -23,11 +21,14 @@ La Biblia completa en un solo scroll, de Génesis a Apocalipsis. App web instala
 | `txt/<versión>-<1..7>.json` | Textos públicos. Cada fila es `[libro, capítulo, [versículos]]` |
 | `icons/`, `fonts/`, `manifest.webmanifest` | Logo, tipografías y datos de instalación |
 
-No hay paso de compilación. Para probarla: `python -m http.server` en esta carpeta.
+Para probarla: `python -m http.server` en esta carpeta. `build.sh` solo junta los archivos en `_site/` y marca la versión.
 
 ## Publicar
 
-Cada `push` a `main` publica en GitHub Pages (`.github/workflows/deploy.yml`). Una sola vez, en **Settings → Pages → Source**, elegir **GitHub Actions**. La app instalada se actualiza sola al volver a abrirla.
+- **Con el repositorio privado: Vercel.** Importar el repositorio; `vercel.json` ya trae todo configurado. Cada `push` a `main` publica una versión nueva. El sitio pide a los buscadores que no lo muestren.
+- **Con el repositorio público: GitHub Pages.** En Settings → Pages → Source, elegir GitHub Actions y activar el `push` en `.github/workflows/deploy.yml`.
+
+La app instalada se actualiza sola al volver a abrirla.
 
 ## Datos personales y versiones con derechos
 

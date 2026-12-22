@@ -1,8 +1,8 @@
+# GitHub Pages exige repositorio público en el plan gratis. Mientras sea privado, solo corre a mano.
+# Al hacerlo público: agregar "push: { branches: [main] }" en "on".
 name: Deploy to GitHub Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -22,11 +22,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Marcar la versión y juntar los archivos del sitio
-        run: |
-          mkdir _site
-          cp -r index.html store.js sw.js manifest.webmanifest icons fonts txt _site/
-          sed -i "s/__VERSION__/${GITHUB_SHA::12}/" _site/sw.js
+      - run: sh build.sh
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
