@@ -31,6 +31,10 @@ Igual que Omnium Climb: cada `push` a `main` publica en GitHub Pages (`.github/w
 
 La app instalada se actualiza sola al volver a abrirla. `vercel.json` es opcional: solo sirve si algún día se publica en Vercel.
 
+## Versiones en línea (YouVersion)
+
+La NBLA y otras versiones con licencia llegan por la [API de YouVersion](https://developers.youversion.com). Cada persona pega su App Key en **Aa → Conectar NBLA y otras versiones**; queda en su dispositivo y no va en el repositorio ni en la copia de datos. El texto se pide por capítulo, al leerlo, y no se guarda: la licencia no permite descargar la Biblia. Por eso necesita internet, y la búsqueda por palabras usa una versión del dispositivo.
+
 ## Datos personales y versiones con derechos
 
 Los resaltados, las notas, los colores y las versiones propias (por ejemplo, RVR60) viven solo en el dispositivo. Se pasan a otro con **Aa → Guardar copia / Cargar copia**.
