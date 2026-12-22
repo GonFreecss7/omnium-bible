@@ -1,0 +1,6 @@
+# nunca subir textos con derechos ni copias personales
+*datos*.json
+*copia*.json
+privado/
+.DS_Store
+traducciones/

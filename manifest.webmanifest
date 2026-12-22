@@ -1,0 +1,17 @@
+{
+  "id": "/omnium-bible/",
+  "name": "Omnium Bible",
+  "short_name": "Omnium Bible",
+  "description": "La Biblia completa en un solo scroll, con búsqueda de versículos, resaltados y notas. Funciona sin conexión.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d3fa8",
+  "theme_color": "#1d3fa8",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
