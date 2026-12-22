@@ -1,5 +1,7 @@
 # Omnium Bible
 
+**Abrir la app: https://gonfreecss7.github.io/omnium-bible/**
+
 La Biblia completa en un solo scroll, de Génesis a Apocalipsis. App web instalable, sin servidor ni cuentas: todo queda en el dispositivo y funciona sin conexión.
 
 - Búsqueda por cita (`Juan 3:16`) o por palabras, con sugerencias por coincidencia.
