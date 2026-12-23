@@ -43,6 +43,15 @@ Lectura sin conexión:
 
 La búsqueda por palabras usa una versión cargada en el dispositivo.
 
+## ESV (Crossway)
+
+Llega por la [API de Crossway](https://api.esv.org), con una clave aparte que se pega en el mismo panel. Es solo para uso no comercial. La app cumple sus límites así:
+
+- Pide un capítulo a la vez y nunca más de medio libro por consulta; hasta 55 consultas por minuto.
+- Guarda en el dispositivo los últimos capítulos leídos, como máximo 500 versículos y medio libro (`keepE`).
+- Muestra a la vez como máximo 500 versículos y medio libro: los versículos lejos de la vista conservan su alto, sin texto (`shade`).
+- Cada capítulo lleva el aviso de derechos y un enlace a esv.org. El texto no se usa con ningún sistema de IA.
+
 ## Datos personales y versiones con derechos
 
 Los resaltados, las notas, los colores y las versiones propias (por ejemplo, RVR60) viven solo en el dispositivo. Se pasan a otro con **Aa → Guardar copia / Cargar copia**.

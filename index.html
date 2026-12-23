@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Omnium Bible</title>
 <meta name="description" content="La Biblia completa en un solo scroll, con búsqueda de versículos, resaltados, notas y perfiles de color. Se instala en el celular y funciona sin conexión.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.youversion.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.youversion.com https://api.esv.org; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1d3fa8">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -76,7 +76,7 @@ mark{background:var(--h1);color:var(--i1)}
 #opt summary::before{content:"";width:9px;height:9px;border:solid;border-width:0 3px 3px 0;transform:rotate(-45deg);margin:0 12px 0 2px}#opt details[open] summary::before{transform:rotate(45deg) translate(-2px,-2px)}
 @media(max-width:620px){#opt:has(#ced[open]){max-height:54vh}}                                       /* deja ver el texto mientras se cambian los colores */
 #ced label{display:flex;gap:10px;align-items:center;min-height:48px;font-size:16px;line-height:1.2;cursor:pointer}#ced .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 14px}
-.yr{display:flex;gap:8px;margin:4px 0 8px}#yk{flex:1;height:44px;border:1px solid var(--line);border-radius:6px;background:none;padding:0 10px}#yb,#yx{border:1px solid var(--line);font-weight:700}#yx{margin:6px 0 10px}#ym:empty{display:none}
+.yr{display:flex;gap:8px;margin:4px 0 8px}#yk,#ek{flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:6px;background:none;padding:0 10px}#yb,#yx,#eb,#ex{border:1px solid var(--line);font-weight:700}#yx,#ex{margin:6px 0 10px}#ym:empty,#em:empty{display:none}
 #yl label{display:flex;gap:10px;align-items:center;min-height:44px;line-height:1.25;cursor:pointer}#yl input{flex:none;width:22px;height:22px;accent-color:var(--band)}
 #off{display:block;color:var(--mut);font-size:15px;margin-top:6px}#off:empty{display:none}
 #ced h4{margin:8px 0 0;font-size:15px;color:var(--mut);font-weight:500}
@@ -103,9 +103,11 @@ mark{background:var(--h1);color:var(--i1)}
  <details id="ced"><summary id="cs"></summary><div id="cf"></div><p id="cw" role="status"></p><button type="button" id="cr">Restablecer este perfil</button></details>
  <div><div class="ln"><span id="bkl">Mis datos</span><span><button type="button" id="bs">Guardar copia</button> <button type="button" id="bl">Cargar copia</button></span></div><small id="off"></small><input type="file" id="bf" accept=".json,application/json" aria-label="Archivo de la copia" hidden></div>
  <div><span id="extl"></span><div id="ext"></div></div>
- <details id="yvd"><summary>Conectar NBLA y otras versiones</summary><form id="yf"><p>Usa la API oficial de YouVersion. La NBLA queda guardada en este dispositivo a medida que lees: el capítulo abierto y, de a poco, el resto de ese libro.</p>
+ <details id="yvd"><summary>Conectar NBLA, ESV y otras versiones</summary><form id="yf"><p>Usa la API oficial de YouVersion. La NBLA queda guardada en este dispositivo a medida que lees: el capítulo abierto y, de a poco, el resto de ese libro.</p>
   <label for="yk">App Key de <a href="https://platform.youversion.com" target="_blank" rel="noopener">platform.youversion.com</a></label><div class="yr"><input id="yk" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="yb">Conectar</button></div></form>
-  <p id="ym" role="status"></p><div id="yl"></div><button type="button" id="yx" hidden>Desconectar</button></details>
+  <p id="ym" role="status"></p><div id="yl"></div><button type="button" id="yx" hidden>Desconectar</button>
+  <form id="ef"><label for="ek">Clave de la ESV, de <a href="https://api.esv.org" target="_blank" rel="noopener">api.esv.org</a></label><div class="yr"><input id="ek" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="eb">Conectar</button></div></form>
+  <p id="em" role="status"></p><button type="button" id="ex" hidden>Quitar la ESV</button></details>
  <details><summary>Versiones y derechos</summary><p>King James Version (KJV): dominio público.</p><p id="mine" hidden></p><p>NBLA, RVR60, NVI, NTV y ESV pertenecen a sus editoriales. Las que no tengas se abren en Bible Gateway. Las versiones en línea llegan por la plataforma de YouVersion, con la licencia de cada editorial.</p></details>
 </div>
 <div id="rail" aria-hidden="true"><b></b><i></i></div></header>
@@ -134,7 +136,7 @@ main{position:relative;overflow:hidden;margin:0 env(safe-area-inset-right,0px) 0
 .warn{font:500 16px/1.45 "Alegreya Sans",sans-serif;border-left:3px solid var(--link);padding:.3em .8em;margin-bottom:1em}
 .cr{font:500 14px/1.4 "Alegreya Sans",sans-serif;color:var(--mut);margin:.6em 0 0;clear:both}.cr a{color:inherit}
 .omit{color:var(--mut);font-style:italic}
-.wait{background:repeating-linear-gradient(var(--line) 0 .5em,transparent 0 1.6em);opacity:.55;border-radius:3px}
+.wait,.off{background:repeating-linear-gradient(var(--line) 0 .5em,transparent 0 1.6em);border-radius:3px}.wait{opacity:.55}
 .hit .n{color:var(--onr);background:var(--red);border-radius:4px;padding:.12em .42em;margin-right:.4em}
 .glow .t{animation:hit 2.2s .05s ease-out backwards}@keyframes hit{from,30%{background-color:var(--glow)}}
 @media(max-width:620px){.two .v{grid-template-columns:1fr}.two .v>div+div{color:var(--mut);margin-top:.15em}}
@@ -264,7 +266,9 @@ const PUB=[{id:'kjv',s:'KJV',t:'King James Version',l:'en'}];
 // versiones que cada persona cargó en su espacio privado (store.js, en este dispositivo): no son parte de la app ni del repositorio
 // versiones en línea (API de YouVersion): {key, on:[ids activos], all:[{id,yv,s,t,l,by,url}]}. La clave queda solo en este dispositivo
 let YV=null;
-let VERS,VB;const setVers=mine=>{VERS=[...mine,...(YV?.all||[]).filter(v=>YV.on.includes(v.id)),...PUB];VB=Object.fromEntries(VERS.map(v=>[v.id,v]))};
+// ESV: API de Crossway (api.esv.org), con su propia clave. {key}, solo en este dispositivo
+let EK=null;const ESV={id:'esv',yv:'ESV',s:'ESV',t:'English Standard Version',l:'en',url:'https://www.esv.org',by:'Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. ESV Text Edition: 2025. The ESV text may not be quoted in any publication made available to the public by a Creative Commons license. The ESV may not be translated in whole or in part into any other language. Used by permission. All rights reserved.'};
+let VERS,VB;const setVers=mine=>{VERS=[...mine,...(YV?.all||[]).filter(v=>YV.on.includes(v.id)),...(EK?[ESV]:[]),...PUB];VB=Object.fromEntries(VERS.map(v=>[v.id,v]))};
 const EXT=[['NBLA','NBLA'],['RVR60','RVR1960'],['NVI','NVI'],['NTV','NTV'],['ESV','ESV']];
 const COL=['amarillo','verde','celeste','rosa'];
 
@@ -334,7 +338,7 @@ $('cr').onclick=()=>{const p=active(),old=TH.e[p],e={...TH.e};delete e[p];dress(
 const swap=()=>{if(TH.p==='auto'){tint();palette()}};darkNow.addEventListener('change',swap);const themeWatch=new MutationObserver(swap);themeWatch.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 tint();palette();
 
-YV=cleanYV(ls.get('yv',null));setVers(ls.get('lib',[]));
+YV=cleanYV(ls.get('yv',null));EK=typeof ls.get('esv',null)?.key==='string'?{key:ls.get('esv').key}:null;setVers(ls.get('lib',[]));
 const S={b:'GEN',c:1,ver:ls.get('ver',''),cmp:ls.get('cmp',''),fs:ls.get('fs',20),view:'read',sel:new Set(),sb:'',sc:0,q:'',hits:[],shown:0};
 if(!VB[S.ver])S.ver=VERS[0].id;if(!VB[S.cmp]||S.cmp===S.ver)S.cmp='';
 let marks={};
@@ -361,7 +365,7 @@ async function ask(path,key=YV?.key){
   const cc=r.headers.get('cache-control')||'';
   return{data:await r.json(),ttl:/no-store|no-cache/.test(cc)?0:Math.max(0,(+cc.match(/max-age=(\d+)/)?.[1]||0)-(+r.headers.get('age')||0))};
 }
-const WHY={internet:'todavía no tiene este capítulo guardado y no hay conexión.',red:'no respondió. Puede ser tu conexión o la API.',clave:'rechazó tu App Key. Revísala en Aa.',licencia:'no está habilitada para tu App Key. Acepta su licencia en platform.youversion.com.',falta:'no tiene este capítulo.',espera:'llegó al máximo de consultas por hora. Vuelve a intentarlo más tarde.'};
+const WHY={internet:'todavía no tiene este capítulo guardado y no hay conexión.',red:'no respondió. Puede ser tu conexión o la API.',clave:'rechazó tu clave. Revísala en Aa.',licencia:'no está habilitada para tu App Key. Acepta su licencia en platform.youversion.com.',falta:'no tiene este capítulo.',espera:'llegó al máximo de consultas. Vuelve a intentarlo en un rato.'};
 // HTML de un capítulo → lista de versículos. Los marcadores .yv-v[v] indican dónde empieza cada uno; títulos y notas se omiten
 function verses(html){
   const doc=new DOMParser().parseFromString(html,'text/html'),out=[];let n=0;
@@ -376,13 +380,52 @@ function verses(html){
 const far1=new Map,why=new Map,wait1=new Map;               // "versión-capítulo" → {t: texto, end: vencimiento}, motivo de la falla y pedido en curso
 const stays=v=>{const x=VB[v];return!!x?.yv&&(/lockman/i.test(x.by+x.url)||/^NBLA/i.test(x.s))},good=(v,x)=>!!x&&(stays(v)||x.end>Date.now());
 const warm1=new Map;                                       // lo guardado de una versión pasa a memoria una vez, al empezar a usarla
-const warm=v=>{if(!warm1.has(v))warm1.set(v,guardados.todos(v).then(a=>{for(const[k,x]of a){if(good(v,x)&&Array.isArray(x.t)){if(!far1.has(v+'-'+k))far1.set(v+'-'+k,x)}else guardados.quitar(v,k)}offNote()}).catch(()=>{}));return warm1.get(v)};
+const warm=v=>{if(!warm1.has(v))warm1.set(v,guardados.todos(v).then(a=>{if(v==='esv')a.sort((x,y)=>x[1].at-y[1].at);for(const[k,x]of a){if(good(v,x)&&Array.isArray(x.t)){if(!far1.has(v+'-'+k))far1.set(v+'-'+k,x);if(v==='esv')kept.set(k,x.t.length)}else guardados.quitar(v,k)}offNote()}).catch(()=>{}));return warm1.get(v)};
 async function grab(v,k){
+  if(v==='esv')return grabE(k);
   const id=v+'-'+k,h=CH[k];
   try{
     const{data,ttl}=await slot(()=>ask(`bibles/${VB[v].yv}/passages/${h.b}.${h.c}?format=html&include_headings=false&include_notes=false`)),t=verses(data?.content||'');if(!t.some(Boolean))throw Error('falta');
     const x={t,end:Date.now()+ttl*1000};far1.set(id,x);why.delete(id);if(good(v,x))guardados.poner(v,k,x).then(offNote,()=>{});return t;
   }catch(e){if(e.message==='licencia')forget(v);throw e}
+}
+/* ESV. Condiciones de Crossway: hasta 60 consultas por minuto y medio libro por consulta; en el dispositivo y a la vista,
+   nunca más de 500 versículos ni de medio libro; aviso y enlace a esv.org en cada capítulo; nada de IA. */
+const VSB=BOOKS.map(b=>{let n=0;for(let k=b.k;k<b.k+b.n;k++)n+=CH[k].vs;return n}),half=b=>Math.min(500,VSB[BY[b].i]>>1);
+let calls=[];
+async function askE(q,key=EK?.key){
+  if(!navigator.onLine)throw Error('internet');
+  for(let i=0;;i++){const now=Date.now();calls=calls.filter(t=>now-t<6e4);if(calls.length<55){calls.push(now);break}const ms=calls[0]+6e4-now;if(i||ms>12e3)throw Error('espera');await new Promise(r=>setTimeout(r,ms+20))}
+  const no=['passage-references','headings','subheadings','footnotes','short-copyright','audio-link'].map(x=>'&include-'+x+'=false').join('');
+  let r;try{r=await fetch('https://api.esv.org/v3/passage/html/?q='+encodeURIComponent(q)+no,{headers:{Authorization:'Token '+key},credentials:'omit',signal:AbortSignal.timeout?.(15000)})}catch{throw Error(navigator.onLine?'red':'internet')}
+  if(!r.ok)throw Error({400:'falta',401:'clave',403:'clave',404:'falta',429:'espera'}[r.status]||'api '+r.status);
+  return((await r.json()).passages||[]).join('');
+}
+// b#v43003016-1: ahí empieza Juan 3:16. Títulos y notas se omiten; el nombre de Dios va en versalitas y se escribe LORD
+function versesE(html,k,out=[]){
+  const doc=new DOMParser().parseFromString(html,'text/html'),id='v'+String(BY[CH[k].b].i+1).padStart(2,0)+String(CH[k].c).padStart(3,0);let n=0;
+  const skip='h1,h2,h3,h4,h5,h6,sup,small,script,style,.extra_text,.footnotes,.footnote,.crossref,.copyright',block=/^(DIV|P|LI|TR|TD|BR|SECTION|UL|OL|TABLE)$/;
+  (function walk(e){for(const c of e.childNodes){
+    if(c.nodeType===3){if(n)out[n-1]=(out[n-1]||'')+(c.parentElement.closest('.divine-name')?c.nodeValue.toUpperCase():c.nodeValue);continue}
+    if(c.nodeType!==1||c.matches(skip))continue;
+    if(c.matches('b[id^=v]')){n=c.id.startsWith(id)?parseInt(c.id.slice(6,9),10):0;if(n)out[n-1]??='';continue}
+    if(n&&(block.test(c.tagName)||c.matches('.line')))out[n-1]=(out[n-1]||'')+' ';walk(c)}})(doc.body);
+  return Array.from(out,t=>(t||'').replace(/\s+/g,' ').trim());
+}
+const kept=new Map;                                        // capítulos guardados de la ESV, del más antiguo al más reciente → versículos
+async function grabE(k){
+  const{b,c,vs}=CH[k],B=BY[b],mid=vs>half(b)&&B.n>1?vs>>1:0;let t=[];
+  for(const q of B.n===1?[B.en]:mid?[`${B.en} ${c}:1-${mid}`,`${B.en} ${c}:${mid+1}-${vs}`]:[B.en+' '+c])t=versesE(await slot(()=>askE(q)),k,t);
+  if(!t.some(Boolean))throw Error('falta');
+  far1.set('esv-'+k,{t,end:Date.now()+30*864e5});why.delete('esv-'+k);keepE(k,t.length);offNote();return t;
+}
+function keepE(k,n){
+  const out=q=>{kept.delete(q);guardados.quitar('esv',q).catch(()=>{});if(q!==k&&!el.has(q))far1.delete('esv-'+q)};
+  kept.delete(k);if(n>half(CH[k].b))return out(k);kept.set(k,n);
+  const over=f=>{let s=0;for(const[q,m]of kept)if(f(q))s+=m;return s};
+  while(over(q=>CH[q].b===CH[k].b)>half(CH[k].b))out([...kept.keys()].find(q=>CH[q].b===CH[k].b));
+  while(over(()=>1)>500)out(kept.keys().next().value);
+  guardados.poner('esv',k,{...far1.get('esv-'+k),at:Date.now()}).catch(()=>{});
 }
 const forget=v=>{for(const id of[...far1.keys()])if(id.startsWith(v+'-'))far1.delete(id);guardados.quitar(v).then(offNote,()=>{})};
 function online(v,k){
@@ -407,10 +450,10 @@ async function tend(){
 setInterval(tend,4000);
 // qué se puede leer sin conexión, en Aa
 function offNote(){
-  const a=YV?YV.on.filter(v=>VB[v]&&warm1.has(v)).map(v=>{
+  const e=EK&&kept.size?` ESV: ${kept.size===1?'el último capítulo leído':'los últimos '+kept.size+' capítulos leídos'}.`:'',a=YV?YV.on.filter(v=>VB[v]&&warm1.has(v)).map(v=>{
     const has=k=>good(v,far1.get(v+'-'+k)),n=CH.reduce((s,_,k)=>s+has(k),0),full=BOOKS.filter(b=>{for(let k=b.k;k<b.k+b.n;k++)if(!has(k))return false;return true}).map(b=>nm(b.id,v));
     return n?n===N?` ${VB[v].s}: completa.`:` ${VB[v].s}: ${n} ${n===1?'capítulo':'capítulos'}${full.length?` (${full.length===1?'completo':'completos'}: ${full.slice(0,5).join(', ')}${full.length>5?` y ${full.length-5} más`:''})`:''}.`:''}).join(''):'';
-  $('off').textContent=(offNote.app?`Sin conexión: ${VERS.filter(v=>!v.yv).map(v=>v.s).join(' y ')}.`:'')+a;
+  $('off').textContent=(offNote.app?`Sin conexión: ${VERS.filter(v=>!v.yv).map(v=>v.s).join(' y ')}.`:'')+a+e;
 }
 const useVer=v=>{if(S.cmp===v)S.cmp=S.ver;S.ver=v;ls.set('ver',v);ls.set('cmp',S.cmp);return again()};
 const base1=()=>{const v=VB[S.ver];return v.yv?(VERS.find(x=>!x.yv&&x.l===v.l)||PUB[0]).id:S.ver};   // versión del dispositivo donde se buscan palabras cuando se lee una en línea
@@ -466,13 +509,28 @@ function html(k){
     if(!err)setTimeout(()=>{if(el.get(k)?.querySelector('[data-w]'))need(k).catch(()=>{})},[S.ver,S.cmp].some(v=>v&&VB[v].yv)?180:0);
     return `<div class="${two?'two':'one'}" data-w>${book}${err?`<div style="height:${Math.max(190,tall)}px"><div class="msg here"><p>${off1?`${name}: ${VB[off1].s} ${WHY[why.get(off1+'-'+k)]||'no se pudo cargar.'}`:`No se pudo cargar ${name}. Revisa tu conexión.`}</p>${plan1(off1&&why.get(off1+'-'+k))?`<button type="button" class="btn" data-base>Leer en ${VB[base1()].s}</button> `:''}<button type="button" class="btn" data-retry="${k}">Reintentar</button></div></div>`:`<div class="wait" style="height:${tall}px"><span class="cap" style="margin:0 1em .6em 0"><b${c>99?' class="w3"':''}>${c}</b></span></div>`}</div>`}
   const dam=[S.ver,S.cmp].filter(v=>v&&VB[v].bad?.includes(b+c)).map(v=>`<p class="warn" role="note">En ${VB[v].s}, este capítulo viene dañado en tu archivo: hay palabras cambiadas. No lo cites sin revisarlo en otra fuente.</p>`).join('');
-  const cr=[S.ver,S.cmp].filter(v=>v&&VB[v].yv).map(v=>{const x=VB[v];return`<p class="cr">${esc(x.s)}. ${esc(x.by)}${x.url?` <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(new URL(x.url).hostname.replace(/^www\./,''))}</a>`:''}</p>`}).join('');
-  const num=n=>`<button type="button" class="n" aria-label="Versículo ${n}">${n}</button>`;
+  const cr=[S.ver,S.cmp].filter(v=>v&&VB[v].yv).map(v=>{const x=VB[v];return`<p class="cr">${esc(x.s)}. ${esc(x.by)}${x.url?` <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(new URL(x.url).hostname.replace(/^www\./,''))}</a>`:''}${v==='esv'&&half(b)<45?' Crossway permite mostrar a la vez hasta la mitad de un libro: en los más cortos, el resto aparece al bajar.':''}</p>`}).join('');
+  const ev=v=>v==='esv'?' data-e':'',num=n=>`<button type="button" class="n" aria-label="Versículo ${n}">${n}</button>`;
   if(two){
     let h=`<div class="v hd"><div><span role="heading" aria-level="3">${name}</span><small>${VB[S.ver].s}</small></div><div>${nm(b,S.cmp)} ${c}<small>${VB[S.cmp].s}</small></div></div>`;
-    for(let i=0;i<Math.max(A.length,B.length);i++)h+=`<div class="v" data-n="${i+1}"><div lang="${la}">${num(i+1)}<span class="t">${body(A[i])}</span></div><div lang="${VB[S.cmp].l}"><span class="t">${body(B[i])}</span></div></div>`;
+    for(let i=0;i<Math.max(A.length,B.length);i++)h+=`<div class="v" data-n="${i+1}"><div lang="${la}">${num(i+1)}<span class="t"${ev(S.ver)}>${body(A[i])}</span></div><div lang="${VB[S.cmp].l}"><span class="t"${ev(S.cmp)}>${body(B[i])}</span></div></div>`;
     return `<div class="two">${book}${dam}${h}${cr}</div>`}
-  return `<div class="one" lang="${la}">${book}<h3 class="sr">${name}</h3>${dam}`+A.map((t,i)=>`<p class="v" data-n="${i+1}">${i?num(i+1):cap}<span class="t">${body(t)}</span></p>`).join('')+cr+'</div>';
+  return `<div class="one" lang="${la}">${book}<h3 class="sr">${name}</h3>${dam}`+A.map((t,i)=>`<p class="v" data-n="${i+1}">${i?num(i+1):cap}<span class="t"${ev(S.ver)}>${body(t)}</span></p>`).join('')+cr+'</div>';
+}
+// ESV: solo tienen texto los versículos cercanos a la vista, nunca más de medio libro ni de 500. Los demás conservan su alto.
+// spots: [altura, cuántos hacia abajo, cuántos hacia arriba], en orden de prioridad
+const veiled=new WeakMap;
+function shade(spots=[[sc.scrollTop,90,30]]){
+  if(S.ver!=='esv'&&S.cmp!=='esv')return;
+  const L=[];for(const k of [...el.keys()].sort((a,b)=>a-b))for(const t of el.get(k).querySelectorAll('[data-e]'))L.push([k,t,t.closest('.v')]);
+  const on=new Set,used={},add=x=>{if(on.has(x))return true;const b=CH[x[0]].b;if((used[b]||0)>=half(b)||on.size>=500)return false;used[b]=(used[b]||0)+1;on.add(x);return true};
+  for(const[y,dn,up]of spots){
+    let i=L.findIndex(([k,,p])=>off[k]+p.offsetTop+p.offsetHeight>y+4);if(i<0)i=L.length;
+    for(let j=i,n=0;j<L.length&&n<dn;j++)n+=add(L[j]);for(let j=i-1,n=0;j>=0&&n<up;j--)n+=add(L[j])}
+  for(const id of[...far1.keys()])if(id.startsWith('esv-')){const k=+id.slice(4);if(!el.has(k)&&!kept.has(k)&&!wait1.size)far1.delete(id)}
+  const hide=L.filter(x=>!on.has(x)&&!veiled.has(x[1])).map(([,t,p])=>[t,p,p.getBoundingClientRect().height]);
+  for(const x of on){const[,t,p]=x;if(veiled.has(t)){t.innerHTML=veiled.get(t);veiled.delete(t);t.parentElement.classList.remove('off');p.style.minHeight=''}}
+  for(const[t,p,h]of hide){p.style.minHeight=h+'px';veiled.set(t,t.innerHTML);t.textContent='';t.parentElement.classList.add('off')}
 }
 const ro=new ResizeObserver(es=>{if(fly)return;for(const e of es){const k=+e.target.dataset.k;if(el.get(k)===e.target)size(k,e.target.getBoundingClientRect().height)}if(dirty)lay()});
 function mount(k){
@@ -489,8 +547,8 @@ function draw(){
   if(fly||!began)return;
   const y=sc.scrollTop;top=find(y+2);
   for(let k=find(Math.max(y-vh*1.2,base));k<N&&off[k]<y+vh*2.4;k++)mount(k);
-  for(const k of [...el.keys()])if(off[k]+H[k]<y-vh*2.5||off[k]>y+vh*4){drop(k);for(const v of[S.ver,S.cmp])if(v&&VB[v].yv&&!good(v,far1.get(v+'-'+k)))far1.delete(v+'-'+k)}
-  here();
+  for(const k of [...el.keys()])if(off[k]+H[k]<y-vh*2.5||off[k]>y+vh*4){drop(k);for(const v of[S.ver,S.cmp])if(v&&VB[v].yv&&!(v==='esv'?kept.has(k):good(v,far1.get(v+'-'+k))))far1.delete(v+'-'+k)}
+  shade();here();
 }
 function settle(){if(fly||touching||!base)return;const b=Math.round(base);if(!b)return;base-=b;lay();sc.scrollTop-=b}
 // posición en letras: la medida de distancia que usa el viaje, igual en cualquier pantalla
@@ -566,6 +624,7 @@ async function travel(k,v=0,o={}){
   const both=[...el.keys()].some(q=>off[q]<a1&&off[q]+H[q]>a0&&off[q]<b1&&off[q]+H[q]>b0);
   const real=n<=NEAR||both||L>=n;if(real){L=n;ms=Math.min(plan(n,g).T,280+440*Math.sqrt(n/NEAR));if(both)ms=280+440*Math.sqrt(n/NEAR)}
   if(real)for(let q=find(Math.min(S0,T));q<N&&off[q]<Math.max(S0,T)+vh;q++)mount(q);
+  shade([[T,70,dir>0?50:10],[S0,40,dir>0?0:20]]);
   T=goal();const D=real?Math.abs(T-S0):L*vh,shift=S0+dir*D-T;                    // la llegada se acerca "shift" para comprimir el camino
   if(!real)for(const[q,e]of [...el]){
     const y=off[q],z=y+H[q];
@@ -579,7 +638,7 @@ async function travel(k,v=0,o={}){
   let last=-9,bh='';if(!real&&kb!==sb){const p0=mid(OUT*vh),p1=mid(D-IN*vh);for(let i=dir>0?sb+1:sb;dir>0?i<=kb:i>kb;i+=dir){const f=(CUM[BOOKS[i].k]-p0)/(p1-p0),x=OUT+f*(L-IN-OUT);if(f>0&&f<1&&x-last>1){last=x;bh+=`<i style="height:${vh*.8}px;top:${dir*x*vh+vh*.1}px"></i>`}}}bs.innerHTML=bh;
   $('rail').classList.add('go');const tr=$('rail').firstElementChild.style,ti=x=>{const a=Math.min(c0,x)/CUM[N],b=Math.max(c0,x)/CUM[N];tr.transform=`translateX(${a*100}%) scaleX(${b-a})`;rail(x)};
   let run=0,was=0,seen=-1,tick=0;text.style.willChange='transform';
-  const f=fly={info:{n,g,L,ms,real,dir},end(){if(fly!==f)return;fly=null;cancelAnimationFrame(f.r);text.style.transform=text.style.willChange='';warp.hidden=true;bs.innerHTML='';$('rail').classList.remove('go');for(const e of el.values())e.style.clipPath='';
+  const f=fly={info:{n,g,L,ms,real,dir},end(){if(fly!==f)return;fly=null;cancelAnimationFrame(f.r);text.style.transform=text.style.willChange='';warp.hidden=true;bs.innerHTML='';shade([[goal(),90,30]]);$('rail').classList.remove('go');for(const e of el.values())e.style.clipPath='';
       for(const[q,e]of el)size(q,e.getBoundingClientRect().height);land();for(const p of new Set([...el.keys()].map(q=>part(BY[CH[q].b]))))fresh(p);for(const q of[...el.keys()])if(txt(S.ver,q)||why.has(S.ver+'-'+q))freshOne(q)}};
   const step=now=>{
     if(fly!==f)return;run+=was?Math.min(now-was,34):0;was=now;const u=run/ms;   // un cuadro lento alarga el viaje, no lo hace saltar
@@ -878,8 +937,21 @@ $('yf').onsubmit=async e=>{
   finally{$('yb').disabled=false}
 };
 $('yl').onchange=e=>{const id=e.target.dataset.y;if(id)yvUse(e.target.checked?[...YV.on,id]:YV.on.filter(i=>i!==id))};
-$('yx').onclick=()=>{const on=YV;yvUse([]);YV=null;ls.set('yv',null);far1.clear();why.clear();warm1.clear();guardados.quitar().catch(()=>{});setVers(VERS.filter(v=>v.parts));head();offNote();yvUI('Desconectado. La clave y el texto guardado se borraron de este dispositivo.')};
+$('yx').onclick=()=>{const all=YV.all;yvUse([]);YV=null;ls.set('yv',null);why.clear();for(const v of all){forget(v.id);warm1.delete(v.id)}setVers(VERS.filter(v=>v.parts&&!v.yv));head();offNote();yvUI('Desconectado. La clave y el texto guardado se borraron de este dispositivo.')};
 yvUI();
+function esvUI(msg=''){$('em').textContent=msg;$('ef').hidden=!!EK;$('ex').hidden=!EK}
+$('ef').onsubmit=async e=>{
+  e.preventDefault();const key=$('ek').value.trim().replace(/^token\s+/i,'');if(!key)return;$('eb').disabled=true;$('em').textContent='Conectando…';
+  try{
+    if(!versesE(await askE('John 11:35',key),at('JHN',11))[34])throw Error('falta');
+    EK={key};ls.set('esv',EK);$('ek').value='';setVers(VERS.filter(v=>v.parts&&!v.yv));esvUI('ESV conectada.');useVer('esv');
+  }catch(x){$('em').textContent=x.message==='clave'?'api.esv.org rechazó la clave. Revisa que esté completa y que Crossway haya aprobado la solicitud.':x.message==='red'?'api.esv.org no respondió. Puede ser tu conexión o la API.':'La ESV '+(WHY[x.message]||'respondió con un error ('+x.message+').')}
+  finally{$('eb').disabled=false}
+};
+$('ex').onclick=()=>{
+  EK=null;ls.set('esv',null);for(const id of[...far1.keys()])if(id.startsWith('esv-'))far1.delete(id);kept.clear();warm1.delete('esv');guardados.quitar('esv').catch(()=>{});
+  setVers(VERS.filter(v=>v.parts&&!v.yv));if(!VB[S.ver])S.ver=(VERS.find(v=>v.l==='en')||VERS[0]).id;if(!VB[S.cmp]||S.cmp===S.ver)S.cmp='';ls.set('ver',S.ver);ls.set('cmp',S.cmp);again();offNote();esvUI('ESV quitada. La clave y el texto guardado se borraron de este dispositivo.')};
+esvUI();
 addEventListener('online',()=>{if(why.size){why.clear();for(const[k,e]of[...el])if(e.querySelector('[data-w]'))freshOne(k)}});
 
 /* ---------- app instalada ---------- */
