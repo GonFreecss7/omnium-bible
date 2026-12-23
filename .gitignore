@@ -5,3 +5,6 @@ privado/
 .DS_Store
 traducciones/
 _site/
+*[Aa]pp [Kk]ey*
+*[Aa]pp[Kk]ey*
+*.key
