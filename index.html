@@ -103,10 +103,10 @@ mark{background:var(--h1);color:var(--i1)}
  <details id="ced"><summary id="cs"></summary><div id="cf"></div><p id="cw" role="status"></p><button type="button" id="cr">Restablecer este perfil</button></details>
  <div><div class="ln"><span id="bkl">Mis datos</span><span><button type="button" id="bs">Guardar copia</button> <button type="button" id="bl">Cargar copia</button></span></div><small id="off"></small><input type="file" id="bf" accept=".json,application/json" aria-label="Archivo de la copia" hidden></div>
  <div><span id="extl"></span><div id="ext"></div></div>
- <details id="yvd"><summary>Conectar NBLA y otras versiones</summary><form id="yf"><p>Usa la API oficial de YouVersion. Necesita internet: el texto se pide por capítulo y no se guarda.</p>
+ <details id="yvd"><summary>Conectar NBLA y otras versiones</summary><form id="yf"><p>Usa la API oficial de YouVersion. La NBLA queda guardada en este dispositivo a medida que lees: el capítulo abierto y, de a poco, el resto de ese libro.</p>
   <label for="yk">App Key de <a href="https://platform.youversion.com" target="_blank" rel="noopener">platform.youversion.com</a></label><div class="yr"><input id="yk" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="yb">Conectar</button></div></form>
   <p id="ym" role="status"></p><div id="yl"></div><button type="button" id="yx" hidden>Desconectar</button></details>
- <details><summary>Versiones y derechos</summary><p>King James Version (KJV) y Reina-Valera 1909 (RV1909): dominio público.</p><p>Versión Biblia Libre (VBL): © 2022 Jonathan Gallagher, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://www.freebibleversion.org">freebibleversion.org</a>. Se omiten aquí sus títulos y notas al pie.</p><p id="mine" hidden></p><p>NBLA, RVR60, NVI, NTV y ESV pertenecen a sus editoriales. Las que no tengas se abren en Bible Gateway. Las versiones en línea llegan por la plataforma de YouVersion, con la licencia de cada editorial.</p></details>
+ <details><summary>Versiones y derechos</summary><p>King James Version (KJV): dominio público.</p><p id="mine" hidden></p><p>NBLA, RVR60, NVI, NTV y ESV pertenecen a sus editoriales. Las que no tengas se abren en Bible Gateway. Las versiones en línea llegan por la plataforma de YouVersion, con la licencia de cada editorial.</p></details>
 </div>
 <div id="rail" aria-hidden="true"><b></b><i></i></div></header>
 
@@ -150,7 +150,7 @@ main{position:relative;overflow:hidden;margin:0 env(safe-area-inset-right,0px) 0
 .rows a{font-weight:700;display:inline-flex;align-items:center;min-height:36px}.rows p{margin:0;grid-column:1/-1;font:19px/1.5 Alegreya,serif}
 .rows .t{cursor:auto}.rows button{min-height:36px;color:var(--red)}
 .btn{background:var(--band);color:var(--onb);font-weight:700}
-.msg{color:var(--mut);max-width:60ch}
+.msg{color:var(--mut);max-width:60ch}.here{position:sticky;top:1.1em;font-size:17px}
 </style>
 <main>
  <div id="sc" tabindex="0" role="region" aria-label="Texto de la Biblia"><div id="text"></div></div>
@@ -254,13 +254,13 @@ REV|Apocalipsis|Revelation|22|ap,apoc`.split('\n').map((l,i)=>{const[id,es,en,n,
 const BY=Object.fromEntries(BOOKS.map(b=>[b.id,b]));
 const ENDS=[5,17,22,27,39,44,66];                       // último libro de cada archivo txt/<versión>-N.json
 const part=b=>ENDS.findIndex(e=>b.i<e)+1;
-// largo de cada capítulo en RV1909, en orden bíblico y base 36: letras (3 cifras) y versículos (2 cifras). Sirve para estimar alturas y distancias
+// largo de cada capítulo (medido en la Reina-Valera 1909), en orden bíblico y base 36: letras (3 cifras) y versículos (2 cifras). Sirve para estimar alturas y distancias
 const LET='2uu24k2ct29s20w24b2842532ea1xr2dy1ut1md2bg1nd1h32hq34t41h1s22nv27b1xm6au2mb3884902432x33o554i2sx1qj2y52h33ah3e92um27f27s56b3n63nq34f2ni2td3pu2cl2p72kj1qg29w2lg2y62b02qe2h83fc3fu39e14658u2bw3fa2m73q11o72mn2h120p2tv2n52xc1p738h3gh23046n4st3dw1lz3rd2h53rl33w3l62lo32w40z2xo1re1lg1s93xj2eo32l3qo3sq2ai2ew46l0vd6do5vp3ht43u1x12hp33231f1yd34746s1z35a84n537x4wj2od4of5863c42lo7232mn2i73793r31as2pb4he3ru5331bd3y72in2uv38v44a2ls28m1m55hi26k2n03d51qu4n73xf3il2873f61nr4lv3qs2z65ia34i2982zc23a3cn25a3fe3ul2562cd2dc2f42da20v28u26t2ir30f28528c1uw2b524d7153582ch3k04nx2pd14e27b2xz24x2ne24s3br3eo4em33l4wh2q91tl3a91td3vp0xs2fu2yk3ml16t3us53v23t3yx3jz2k937f2ol30k4l93kk3nf66n1uh4dw1jn2o62i628643u1dg3uq3va5ok2sk2bu2ml1s22ax2rh3yy1y42qm1jc2sw1yn1ym3jo34h1sh2wb2md62n3k42ik6e62yt2no4md1sg2u33422db57y34h1ei2xq1i73hn1ck2jt3f04591ns2bo2i535x1s41go2bi2x33go4a13uk41m2n53m442z5al34m2ya3a73a02yc5jd5dz33y2w41yl3ti61c84d34135l4pu3t83vu3k83gd3qc2cx52p2kp57338w5ih2bh2t332q4my3fx3km33b3ft4bw4ep2qr2lq2t936b3vh2g94t04c545n2ah2td2j85hi2813lu2lh3c41hi3c12m750i3501xo3qv1fe3iy3qt1em1b62s13922rq1lw2f311t37s29k2n026j26432m2zs36m3td1z32eo1sj27g1v35b22s025n3dp21c1wv1re2hz1pe1ve1p71qf3rl1e14io2do1pm2uz3e53gb2u30wi3gr4ce3jk2xl4372us4lq3oz2se1ec3xy2222wn2993063273ov2k63qg1gt2io3jk2m32fs25a4kc2lq5aj2r32y53wc3kp2su32725f1yt1od1rm1bm2il3tw0d02az1ed1j51ar1q41r91cd1ay1xj1bg18n1mk1m81f421i1c70yv16u1sh1rj2021pt0wu1qg0bu0s61cr1kk1g81wm2ex1in1wq2a50wg20d1ld2bh25a12y1w51ki0gh0pk0jb0mz0x90os1750o71e81an0jh0nt0en0kx0ei0r313m39d12j0ml0v824l0ga0o51b70pm17p0q50o80tf1w40vr1aq19u1w50tw2j11c60zp1g10wu11n0fu1r61b60tn0k10x01ct1g41ai0qj0lv0ih1k10w30vg0to1bd0vt0iq0x80qx0p211716i0g82op2h40ej1nt1c11mi1n30o90sd1a04f814e18d1180h311z0wb0ss15x0f916m37a17a0xh0x90d81cd0on0uk0r50l70mh0cn0nk1s81fm24c2df2wf2ii0se1un0ib0n10nf0gs0ev0yp0zi04f1j89dt0by0dj0i30d90ha0f00f40fq0d50g70eq09h10309u0741701j00nj0m81ix0xc0r30kw0wv14q19e0nc14q0te0ip0ai2121941yt1ip1bk24d1jm29j0z220y21j1v21nb28226a23m1vf1io1ug1vi1xn1ug24j2561uw1qe1q31zy1o82a21o41g62qp1vh1ep1xy13r28v1wd23u1j91061e518m1c20yx1g51gz12z11519t2wh20i25x0s235t1de2g420s26437b1sk0hf20p3370xf1j31ij0ya2ky0no1i02bj1ou2611ao1x21ec34d2ku3uj15r1ot2bf1se10p2hi3zw1zr0yp2vf2v12cx2fh36i2nb16v1mp22x2xv1c72nc1kv1fk1t41e91af22j1tg2ct2co1fm19h21n1812tc2wm1u43uj2wm38p32v34o3jn2jx2y82dh2p91yq2qg2ko2dx2im2zv2c11xs24b1qw32g4en17444s2w82ps20m3md2j34k65542zr2yw2je3zg2dj3go21d2ig2g02q21mn4p90iu2yn0qy4eu4dt5ba6q440b2x331m2zv28z18j34s0xe2qj1tk2841sg2q02a11je2di2lb2qt2mt2qm0qz6lt2qq36h19f5rx3dp30v54c2lb1uu2fe3fi2th2fa2ie2ed3ub3sh3bo1d44be30h2qp36o5et2u628d3323qt3382xq2p643229b5t74564uf3uu3lw3mk3543tx2c754z1g016i26t0i91ou1ao0v61h215b1q41ku11x1781gq0u41u03fj22o1jb1kz1g51lp2d41ga1lz1ed1vp2d21pl0sf0ym1731kf1fw1951l71i31ij1xz1es1an1x51j52201u920d1qd25k1o72ko2el13d14i1a011s1h21f52kc1su1cs1qx1oa14a2q71st23o25v0nu1ym29w1i91yu42231q2912qa36t3f52lb47i4wx2nx2zq2lc2ca33o2lx2up44434l3ie3tr3ow63t5a31p03bx2lj2hn3873d14rh32f32746j4bs2ut3yo30j5wn3hr1mt5mp43y37m3mm3js4g44cy57k5kd3ms4xd4ym33x2xx2kv2t82qy34s3p23kx2zh55g4dj45n3pn1vp2um4213q55f63tf4sy33p2xt47v44l3252gn26r2oo2843io3xr2oc2gb2ke3zt2g53dm3xt1gq5e73e53xv4932n52da4uh2jk3sl3ns3g92mk3x03g541y2qf3ht2il2nv3513xh33u31c2fx29x25m23521h26i3pr2ps1r337d1ot1c21xy2x928p2ja1hg1s71wo18s1w13l816m2er2hj2mi2di11d39t4km1rk2e61gg1nh1sm1wz1gs1vc28v1j61tl2ru27c1ce1rv29e2hp2et1wm1gd20j1wc1p12j62a81xe2fx2dx1w01xi2ok24h2171iz12n21919q1kn1se1831jm1eg1ur1351801b221823m1kw2101eh1q51hq1521er1oe1a61tp1h71ig18b1rw2ie1fw2zr3753ma2tf23g27c25j1mi1f71xv2m02f72az1xz1cb25u2m021v0xj2uz23g1vf1xd17m17g2qq26531j2bs1f81mg1xf1xq1j52801712b11xb1zd2gc10o24e20i2z62f81rg2rw256';
 const VSS='0v0p0o0q0w0m0o0m0t0w0w0k0i0o0l0g0r0x120i0y0o0k1v0y0z1a0m0z171j0w0k0v0t17100u0n0n1l120y0y0s0y0v0m0x0q0m0p0m0v0n0u0p0w0z0t0a1f0m0v0r100g0r0p0q100v0x0i14110l171a120i0z0n0z0z120t0v17120h0g0h0z0j0u12100o0k1b081n1l0x0y0g0u110r0o0x180n1j1a0y1i0y1f1d0v0r2h0q0n100z0f0x19151e0d0w0m0t0z150u0p0i1t0n0v130g1i161k0t0y0d1a110t1d0x0p0q0k0t0m0w0w0i0t0n0m0k0m0l0k0n0u0p0m0j0j0q1w0t0k0u1g0t0c0i0o0h0o0f0r0q0z0r170n0o0x0f1r0a0i0s1f09190y0g0x100n0v0o0v140p0z1l0i140f0p0k0k0v0d0v0u1c0p0m0n0i0m0s100l0m0c0l0h0m0r0r0f0p0n1g0z0n1m0u0o160f0n0s0m180p0c0p0b0v0d0r0w130c0p0n0t0i0d0j0r0v130x110n0t0x170q0m1f130p1h1a0s0y0i121f1u0s0t170x0y0v0y0y0o1a0l170t1h0i0p0r180r0x0k0t11100l0l0p0t120k1511110l0q0k110k0u1i1j0o170q291414180e1b140e0h0t170r0h0j080u0j0w0v0v0w0y0l0u0h0i0h0m0e160m0i0v0j0n0g0m0f0j0e0j0y0b110k0c0l0r0s0n090r100r0l0x0o0x0r0n0b1y0d0o0h0m0s100f180b0k0w0n0j0j210i1213101b0v0m0n0f0h0e0e0a0h0w030m0d0q0l0r0u0l0m0z0m0k0p0s0m0z0m0g0l0t0t0y0u0h0p060e0n0s0p0v140m0x110g0x0o120u0j0y0h060c08080c0a0h090k0i07080607050b0f1e0e090d0v060a0m0c0e090b0c0o0b0m0m0s0c140m0d0h0d0b050q0h0b090e0k0n0j0906070n0d0b0b0h0c080c0b0a0d0k070z10050o0k0s0n0a0c0k200d0j0g080i0c0d0h070i1g0h0g0f050n0b0d0c090905080s0m0z191c170d0v070a0a09080i0j020t4w0708090408050605060808030i03030l0q09080o0d0a070c0f0l0a0k0e09060x0m0z0r0n0z0r100i0w0v0s0p0z0x0x0s0o0t0u0v0t0z0y0s0s0r0s0r0x0v0i0q0m0g0k0c0t0h0i0k0a0e0h0h0b0g0g0d0d0e0v0m0q060u0d0p0m0l0y0g060m0w090e0e070p060h0p0i0n0c0l0d0t0o0x090k0o0h0a0m120m080v0t0p0s0s0p0d0f0m0q0b0n0f0c0h0d0c0l0e0l0m0b0c0j0c0p0o0j110p0v0v0u0y0m0q0p0n0h0r0m0l0l0r0n0f0i0e0u140a120o0m0h0w0o14180q0m0j0w0l0s0i0g0i0m0d0u050s071b131a1s0y0m0m1u0m0m0s0a0r0h0h0e0r0i0b0m0p0s0n0n081r0o0w0e1d0w0v1d0r0h0l100q0l0q0i0w0x0v0f120s0n0t1d0q0k0r0v0p0o0n0z0l1d0u110v0s0s0r0r0l190d0b0n050j0f0b0g0e0h0f0b0e0g090k0w0l0f0g0f0d0r0e0h0e0f0l0g0a0a0b0g0d0c0d0f0g0k0f0d0j0h0k0j0i0f0k0f0n0l0d0a0e0b0f0e0n0h0c0h0e090l0e0h0i060p0n0h0p1c0y0t0y12160u1e1m10130s0r0z0u0y1a1a131f1a231u0k190s0z15171k11121e1g0x1811201b0k281g1218131d1e1k1q161i1n0z0z0w0v11171c1b121z1k1h1f0p101i1b1z1h1n15161l1e120v0r0x0q14160v0p0q1b0q11160f1o14171c0u0p1g0s15140y0s1512140u0z0r0r0w180v0w0t0v0p0l0n0p130x0l100l0e0n0x0r0v0g0n0l0d0k140d0r0x0y0v0d141m0o0o0h0i0i0l0i0g0o0f0i0x0l0d0o0l0t0v0q0i0n0m0l0w0x0o0u0u0l0n0t0n0p0i0a0k0d0i0s0c0h0i0k0f0g0g0p0l0i0q0h0m0g0f0f0p0e0i0j0g0e0k0s0d0s13140t0p0r0q0i0h0k0p0p0m0j0e0l0m0i0a0t0o0l0l0d0e0p0k0t0m0b0e0h0h0d0l0b0j0h0i0k080l0i0o0l0f0r0l';
 const CH=[];for(const b of BOOKS){b.k=CH.length;for(let c=1;c<=b.n;c++){const k=CH.length;CH.push({b:b.id,c,let:parseInt(LET.substr(k*3,3),36),vs:parseInt(VSS.substr(k*2,2),36)})}}
 const N=CH.length,CUM=new Float64Array(N+1);CH.forEach((h,k)=>CUM[k+1]=CUM[k]+h.let);
 const at=(b,c)=>BY[b].k+c-1;
-const PUB=[{id:'rv1909',s:'RV1909',t:'Reina-Valera 1909',l:'es'},{id:'vbl',s:'VBL',t:'Versión Biblia Libre',l:'es'},{id:'kjv',s:'KJV',t:'King James Version',l:'en'}];
+const PUB=[{id:'kjv',s:'KJV',t:'King James Version',l:'en'}];
 // versiones que cada persona cargó en su espacio privado (store.js, en este dispositivo): no son parte de la app ni del repositorio
 // versiones en línea (API de YouVersion): {key, on:[ids activos], all:[{id,yv,s,t,l,by,url}]}. La clave queda solo en este dispositivo
 let YV=null;
@@ -335,26 +335,33 @@ const swap=()=>{if(TH.p==='auto'){tint();palette()}};darkNow.addEventListener('c
 tint();palette();
 
 YV=cleanYV(ls.get('yv',null));setVers(ls.get('lib',[]));
-const S={b:'GEN',c:1,ver:ls.get('ver','rv1909'),cmp:ls.get('cmp',''),fs:ls.get('fs',20),view:'read',sel:new Set(),sb:'',sc:0,q:'',hits:[],shown:0};
-if(!VB[S.ver])S.ver='rv1909';if(!VB[S.cmp]||S.cmp===S.ver)S.cmp='';
+const S={b:'GEN',c:1,ver:ls.get('ver',''),cmp:ls.get('cmp',''),fs:ls.get('fs',20),view:'read',sel:new Set(),sb:'',sc:0,q:'',hits:[],shown:0};
+if(!VB[S.ver])S.ver=VERS[0].id;if(!VB[S.cmp]||S.cmp===S.ver)S.cmp='';
 let marks={};
 
 /* ---------- versiones en línea: API de YouVersion ----------
-   Se pide un capítulo a la vez, solo al leerlo. No se guarda en el dispositivo: queda en memoria mientras está cerca
-   de la vista y hasta el vencimiento que indica la API (Cache-Control). */
+   Se pide un capítulo a la vez y se guarda en este dispositivo (store.js, "y/"), fuera de la copia de seguridad.
+   - Lockman (NBLA, LBLA, NASB, AMP): su licencia permite "download to the user's device". Queda guardado, y al volver
+     a leerlo con conexión después del vencimiento (Cache-Control) se pide otra vez.
+   - Las demás editoriales: solo hasta ese vencimiento.
+   YouVersion pide no bajar Biblias completas de una vez y permite 200 consultas por hora: por eso solo se completa
+   el libro que se está leyendo, de a un capítulo (tend). */
 function cleanYV(x){
   if(typeof x?.key!=='string'||!Array.isArray(x.all))return null;
   const all=x.all.filter(v=>Number.isInteger(v?.yv)).map(v=>({id:'yv'+v.yv,yv:v.yv,s:String(v.s).replace(/[<>&"']/g,'').slice(0,12),t:String(v.t).replace(/[<>&"']/g,'').slice(0,70),l:v.l==='en'?'en':'es',by:String(v.by||'').slice(0,400),url:/^https:\/\/[\w.-]+(\/[^\s"'<>]*)?$/.test(v.url)?v.url:''}));
   return{key:x.key,all,on:(Array.isArray(x.on)?x.on:[]).filter(i=>all.some(v=>v.id===i))};
 }
-const API='https://api.youversion.com/v1/';
+const API='https://api.youversion.com/v1/',hour=()=>Date.now()/36e5|0,spent=()=>{const x=ls.get('yvn',null);return x?.h===hour()?+x.n||0:0};   // consultas de esta hora
 async function ask(path,key=YV?.key){
-  let r;try{r=await fetch(API+path,{headers:{'X-YVP-App-Key':key,Accept:'application/json'},credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'})}catch{throw Error(navigator.onLine?'red':'internet')}
+  if(!navigator.onLine)throw Error('internet');ls.set('yvn',{h:hour(),n:spent()+1});
+  let r;try{r=await fetch(API+path,{headers:{'X-YVP-App-Key':key,Accept:'application/json'},credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin',signal:AbortSignal.timeout?.(15000)})}
+  catch{throw Error(!navigator.onLine?'internet':spent()>190?'espera':'red')}                                       // el aviso de límite (429) llega al navegador como falla de red
   if(!r.ok)throw Error({401:'clave',403:'licencia',404:'falta',429:'espera'}[r.status]||'api '+r.status);
   if(r.status===204)return{data:null,ttl:0};
-  return{data:await r.json(),ttl:/no-store|no-cache/.test(r.headers.get('cache-control')||'')?0:+(r.headers.get('cache-control')||'').match(/max-age=(\d+)/)?.[1]||0};
+  const cc=r.headers.get('cache-control')||'';
+  return{data:await r.json(),ttl:/no-store|no-cache/.test(cc)?0:Math.max(0,(+cc.match(/max-age=(\d+)/)?.[1]||0)-(+r.headers.get('age')||0))};
 }
-const WHY={internet:'necesita internet. Sin conexión puedes seguir en otra versión.',red:'no respondió. Puede ser tu conexión o la API.',clave:'rechazó tu App Key. Revísala en Aa.',licencia:'no está habilitada para tu App Key. Acepta su licencia en platform.youversion.com.',falta:'no tiene este capítulo.',espera:'recibió muchas consultas. Espera un minuto.'};
+const WHY={internet:'todavía no tiene este capítulo guardado y no hay conexión.',red:'no respondió. Puede ser tu conexión o la API.',clave:'rechazó tu App Key. Revísala en Aa.',licencia:'no está habilitada para tu App Key. Acepta su licencia en platform.youversion.com.',falta:'no tiene este capítulo.',espera:'llegó al máximo de consultas por hora. Vuelve a intentarlo más tarde.'};
 // HTML de un capítulo → lista de versículos. Los marcadores .yv-v[v] indican dónde empieza cada uno; títulos y notas se omiten
 function verses(html){
   const doc=new DOMParser().parseFromString(html,'text/html'),out=[];let n=0;
@@ -366,14 +373,46 @@ function verses(html){
     if(block.test(c.tagName)&&n)out[n-1]=(out[n-1]||'')+' ';walk(c)}})(doc.body);
   return Array.from(out,t=>(t||'').replace(/\s+/g,' ').trim());
 }
-const far1=new Map,why=new Map,wait1=new Map;               // "versión-capítulo" → texto, motivo de la falla y pedido en curso
+const far1=new Map,why=new Map,wait1=new Map;               // "versión-capítulo" → {t: texto, end: vencimiento}, motivo de la falla y pedido en curso
+const stays=v=>{const x=VB[v];return!!x?.yv&&(/lockman/i.test(x.by+x.url)||/^NBLA/i.test(x.s))},good=(v,x)=>!!x&&(stays(v)||x.end>Date.now());
+const warm1=new Map;                                       // lo guardado de una versión pasa a memoria una vez, al empezar a usarla
+const warm=v=>{if(!warm1.has(v))warm1.set(v,guardados.todos(v).then(a=>{for(const[k,x]of a){if(good(v,x)&&Array.isArray(x.t)){if(!far1.has(v+'-'+k))far1.set(v+'-'+k,x)}else guardados.quitar(v,k)}offNote()}).catch(()=>{}));return warm1.get(v)};
+async function grab(v,k){
+  const id=v+'-'+k,h=CH[k];
+  try{
+    const{data,ttl}=await slot(()=>ask(`bibles/${VB[v].yv}/passages/${h.b}.${h.c}?format=html&include_headings=false&include_notes=false`)),t=verses(data?.content||'');if(!t.some(Boolean))throw Error('falta');
+    const x={t,end:Date.now()+ttl*1000};far1.set(id,x);why.delete(id);if(good(v,x))guardados.poner(v,k,x).then(offNote,()=>{});return t;
+  }catch(e){if(e.message==='licencia')forget(v);throw e}
+}
+const forget=v=>{for(const id of[...far1.keys()])if(id.startsWith(v+'-'))far1.delete(id);guardados.quitar(v).then(offNote,()=>{})};
 function online(v,k){
-  const id=v+'-'+k,h=CH[k];if(far1.has(id))return Promise.resolve(far1.get(id).t);
-  if(!wait1.has(id))wait1.set(id,slot(()=>ask(`bibles/${VB[v].yv}/passages/${h.b}.${h.c}?format=html&include_headings=false&include_notes=false`)).then(({data,ttl})=>{
-    const t=verses(data?.content||'');if(!t.some(Boolean))throw Error('falta');far1.set(id,{t,end:ttl?Date.now()+ttl*1000:0});why.delete(id);return t})
+  const id=v+'-'+k,have=()=>good(v,far1.get(id))?far1.get(id).t:null,t=have();if(t)return Promise.resolve(t);
+  if(!wait1.has(id))wait1.set(id,warm(v).then(()=>have()||grab(v,k)).then(t=>{why.delete(id);return t})
     .catch(e=>{why.set(id,e.message);throw e}).finally(()=>{wait1.delete(id);freshOne(k)}));
   return wait1.get(id);
 }
+// con calma y solo mientras se lee: renueva el capítulo vencido que está a la vista y completa el resto del libro
+let hush=0;const again1=new Set;
+async function tend(){
+  const v=[S.ver,S.cmp].find(x=>x&&stays(x));
+  if(!v||!began||fly||wait1.size||S.view!=='read'||document.hidden||!navigator.onLine||navigator.connection?.saveData||Date.now()<hush||spent()>=150)return;
+  const b=BY[S.b],k0=at(S.b,S.c),x=far1.get(v+'-'+k0);let k=-1;
+  if(x&&x.end<=Date.now()&&!again1.has(v+'-'+k0))again1.add(v+'-'+(k=k0));
+  for(let i=0;i<b.n&&k<0;i++){const q=b.k+(k0-b.k+i)%b.n;if(!far1.has(v+'-'+q))k=q}
+  if(k<0)return;
+  const was=far1.get(v+'-'+k)?.t.join('\n');
+  try{const t=await grab(v,k),e=el.get(k);if(was!==undefined&&was!==t.join('\n')&&e&&!fly&&!S.sel.size){e.innerHTML=html(k);paintIn(e,k);size(k,e.getBoundingClientRect().height);if(dirty)lay();draw()}}
+  catch{hush=Date.now()+3e5}
+}
+setInterval(tend,4000);
+// qué se puede leer sin conexión, en Aa
+function offNote(){
+  const a=YV?YV.on.filter(v=>VB[v]&&warm1.has(v)).map(v=>{
+    const has=k=>good(v,far1.get(v+'-'+k)),n=CH.reduce((s,_,k)=>s+has(k),0),full=BOOKS.filter(b=>{for(let k=b.k;k<b.k+b.n;k++)if(!has(k))return false;return true}).map(b=>nm(b.id,v));
+    return n?n===N?` ${VB[v].s}: completa.`:` ${VB[v].s}: ${n} ${n===1?'capítulo':'capítulos'}${full.length?` (${full.length===1?'completo':'completos'}: ${full.slice(0,5).join(', ')}${full.length>5?` y ${full.length-5} más`:''})`:''}.`:''}).join(''):'';
+  $('off').textContent=(offNote.app?`Sin conexión: ${VERS.filter(v=>!v.yv).map(v=>v.s).join(' y ')}.`:'')+a;
+}
+const useVer=v=>{if(S.cmp===v)S.cmp=S.ver;S.ver=v;ls.set('ver',v);ls.set('cmp',S.cmp);return again()};
 const base1=()=>{const v=VB[S.ver];return v.yv?(VERS.find(x=>!x.yv&&x.l===v.l)||PUB[0]).id:S.ver};   // versión del dispositivo donde se buscan palabras cuando se lee una en línea
 
 /* ---------- texto ---------- */
@@ -416,15 +455,16 @@ function guess(k){
 function lay(){let y=base;for(let k=0;k<N;k++){off[k]=y;y+=H[k]}off[N]=y;text.style.height=y+vh*.35+'px';for(const[k,e]of el)e.style.top=off[k]+'px';dirty=false}
 function size(k,h){const d=h-H[k];if(Math.abs(d)<.5)return;if(k<top)base-=d;H[k]=h;dirty=true}
 const body=t=>t?esc(t):'<span class="omit">Sin texto con este número en esta versión.</span>';
+const plan1=w=>/^(internet|red|espera)$/.test(w)&&base1()!==S.ver&&VB[base1()].l===VB[S.ver].l;   // ¿hay otra versión en este dispositivo para seguir leyendo?
 function html(k){
   const{b,c,vs}=CH[k],A=txt(S.ver,k),B=S.cmp?txt(S.cmp,k):null,name=nm(b)+' '+c,la=VB[S.ver].l,two=!!S.cmp;
   const book=c===1?`<div class="book"><svg aria-hidden="true"><use href="#vine"/></svg><h2>${nm(b)}</h2></div>`:'';
   const cap=`<span class="cap"><svg aria-hidden="true"><use href="#vine"/></svg><b${c>99?' class="w3"':''}>${c}</b></span>`;
   if(!A||two&&!B){
-    const p=part(BY[b]),off1=[S.ver,S.cmp].find(v=>v&&VB[v].yv&&why.has(v+'-'+k)),err=off1||[S.ver,S.cmp].some(v=>v&&!VB[v].yv&&bad.has(v+'-'+p));
+    const tall=Math.max(80,guess(k)-(c===1?260:40))|0,p=part(BY[b]),off1=[S.ver,S.cmp].find(v=>v&&VB[v].yv&&why.has(v+'-'+k)),err=off1||[S.ver,S.cmp].some(v=>v&&!VB[v].yv&&bad.has(v+'-'+p));
     // en línea se espera un momento: al pasar rápido no se piden capítulos que nadie alcanza a leer
     if(!err)setTimeout(()=>{if(el.get(k)?.querySelector('[data-w]'))need(k).catch(()=>{})},[S.ver,S.cmp].some(v=>v&&VB[v].yv)?180:0);
-    return `<div class="${two?'two':'one'}" data-w>${book}${err?`<div class="msg"><p>${off1?`${name}: ${VB[off1].s} ${WHY[why.get(off1+'-'+k)]||'no se pudo cargar.'}`:`No se pudo cargar ${name}. Revisa tu conexión.`}</p><button type="button" class="btn" data-retry="${k}">Reintentar</button></div>`:`<div class="wait" style="height:${Math.max(80,guess(k)-(c===1?260:40))|0}px"><span class="cap" style="margin:0 1em .6em 0"><b${c>99?' class="w3"':''}>${c}</b></span></div>`}</div>`}
+    return `<div class="${two?'two':'one'}" data-w>${book}${err?`<div style="height:${Math.max(190,tall)}px"><div class="msg here"><p>${off1?`${name}: ${VB[off1].s} ${WHY[why.get(off1+'-'+k)]||'no se pudo cargar.'}`:`No se pudo cargar ${name}. Revisa tu conexión.`}</p>${plan1(off1&&why.get(off1+'-'+k))?`<button type="button" class="btn" data-base>Leer en ${VB[base1()].s}</button> `:''}<button type="button" class="btn" data-retry="${k}">Reintentar</button></div></div>`:`<div class="wait" style="height:${tall}px"><span class="cap" style="margin:0 1em .6em 0"><b${c>99?' class="w3"':''}>${c}</b></span></div>`}</div>`}
   const dam=[S.ver,S.cmp].filter(v=>v&&VB[v].bad?.includes(b+c)).map(v=>`<p class="warn" role="note">En ${VB[v].s}, este capítulo viene dañado en tu archivo: hay palabras cambiadas. No lo cites sin revisarlo en otra fuente.</p>`).join('');
   const cr=[S.ver,S.cmp].filter(v=>v&&VB[v].yv).map(v=>{const x=VB[v];return`<p class="cr">${esc(x.s)}. ${esc(x.by)}${x.url?` <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(new URL(x.url).hostname.replace(/^www\./,''))}</a>`:''}</p>`}).join('');
   const num=n=>`<button type="button" class="n" aria-label="Versículo ${n}">${n}</button>`;
@@ -449,7 +489,7 @@ function draw(){
   if(fly||!began)return;
   const y=sc.scrollTop;top=find(y+2);
   for(let k=find(Math.max(y-vh*1.2,base));k<N&&off[k]<y+vh*2.4;k++)mount(k);
-  for(const k of [...el.keys()])if(off[k]+H[k]<y-vh*2.5||off[k]>y+vh*4){drop(k);for(const v of[S.ver,S.cmp])if(v&&VB[v].yv&&!(far1.get(v+'-'+k)?.end>Date.now()))far1.delete(v+'-'+k)}
+  for(const k of [...el.keys()])if(off[k]+H[k]<y-vh*2.5||off[k]>y+vh*4){drop(k);for(const v of[S.ver,S.cmp])if(v&&VB[v].yv&&!good(v,far1.get(v+'-'+k)))far1.delete(v+'-'+k)}
   here();
 }
 function settle(){if(fly||touching||!base)return;const b=Math.round(base);if(!b)return;base-=b;lay();sc.scrollTop-=b}
@@ -507,7 +547,7 @@ async function travel(k,v=0,o={}){
   const my=++trip;if(fly)fly.end();if(S.view!=='read')view('read');
   if(!txt(S.ver,k)||S.cmp&&!txt(S.cmp,k)){
     $('rail').classList.add('busy');
-    try{await need(k);if([S.ver,S.cmp].some(x=>x&&VB[x].yv))await Promise.race([Promise.allSettled([k-1,k+1].filter(q=>CH[q]).map(need)),new Promise(r=>setTimeout(r,450))])}catch(x){if(my===trip){const y=[S.ver,S.cmp].find(z=>z&&VB[z].yv&&why.has(z+'-'+k));toast(y?VB[y].s+' '+(WHY[x.message]||'no se pudo cargar.'):'No se pudo cargar ese pasaje. Revisa tu conexión.','Reintentar',()=>travel(k,v,o))}return}finally{if(my===trip)$('rail').classList.remove('busy')}
+    try{await need(k);if([S.ver,S.cmp].some(x=>x&&VB[x].yv))await Promise.race([Promise.allSettled([k-1,k+1].filter(q=>CH[q]).map(need)),new Promise(r=>setTimeout(r,450))])}catch(x){if(my===trip){const y=[S.ver,S.cmp].find(z=>z&&VB[z].yv&&why.has(z+'-'+k));const b=y&&plan1(x.message)&&base1();toast(y?VB[y].s+' '+(WHY[x.message]||'no se pudo cargar.'):'No se pudo cargar ese pasaje. Revisa tu conexión.',b?'Leer en '+VB[b].s:'Reintentar',()=>b?useVer(b).then(()=>travel(k,v,o)):travel(k,v,o))}return}finally{if(my===trip)$('rail').classList.remove('busy')}
     if(my!==trip)return}
   settle();top=find(sc.scrollTop+2);
   if(el.get(k)?.querySelector('[data-w]'))drop(k);mount(k);
@@ -596,6 +636,7 @@ function sheet(){
 }
 function unsel(){if(!S.sel.size&&$('sheet').hidden)return;S.sel.clear();sheet()}
 text.onclick=e=>{
+  if(e.target.closest('[data-base]'))return useVer(base1());
   const r=e.target.closest('[data-retry]');if(r){bad.clear();why.clear();const k=+r.dataset.retry;drop(k);draw();return}
   const v=e.target.closest('[data-n]');if(!v||e.target.closest('a')||String(getSelection()))return;
   const n=+v.dataset.n,h=CH[+v.closest('section').dataset.k];if(h.b!==S.sb||h.c!==S.sc){S.sel.clear();S.sb=h.b;S.sc=h.c}
@@ -640,7 +681,7 @@ const lib=ready.then(async()=>{
   if(coll)try{const s=await coll.doc('lib').collection('versions').get();a=s.docs.map(d=>({id:d.id,...d.data()})).filter(v=>Array.isArray(v.parts)&&!PUB.some(p=>p.id===v.id)).sort((x,y)=>(x.id!=='rvr60')-(y.id!=='rvr60'));if(a.length||!s.metadata.fromCache)ls.set('lib',a);else return}catch{return}
   const had=ls.get('ver',''),was=S.ver,cmp=S.cmp;setVers(a);if(VB[had])S.ver=had;
   $('mine').textContent=a.map(v=>`${v.t}: ${v.by||''} Cargada desde tu propio archivo para uso personal. Está solo en este dispositivo.`).join(' ');$('mine').hidden=!a.length;
-  if(!VB[S.ver])S.ver='rv1909';else if(a[0]&&!had&&S.view==='read'&&!S.sel.size)ls.set('ver',S.ver=a[0].id);
+  if(!VB[S.ver])ls.set('ver',S.ver=VERS[0].id);else if(a[0]&&!had&&S.view==='read'&&!S.sel.size)ls.set('ver',S.ver=a[0].id);
   if(!VB[S.cmp]||S.cmp===S.ver)S.cmp='';
   S.ver!==was||S.cmp!==cmp?again():head();
 });
@@ -709,7 +750,7 @@ function suggest(){
   let h=R.note?`<li class="no">${R.note}</li>`:'';
   h+=list.map((r,i)=>{const c=CH[r.k],t=r.v?txt(r.words?base1():S.ver,r.k)?.[r.v-1]||txt(base1(),r.k)?.[r.v-1]:'';return`<li role="option" id="o${i}" data-i="${i}" aria-selected="false"><b>${nm(c.b)}${r.book?'':' '+c.c+(r.v?':'+r.v:'')}</b>${r.book?`<small>${BY[c.b].n} ${BY[c.b].n===1?'capítulo':'capítulos'}</small>`:r.v?'':`<small>${count(r.k)} versículos</small>`}${t?`<p>${r.words?excerpt(t,T.W):esc(t)}</p>`:''}</li>`}).join('');
   if(T.rows.length&&VB[S.ver].yv)h+=`<li class="no">Coincidencias en ${VB[base1()].s}. Se abren en ${VB[S.ver].s}.</li>`;
-  if(miss)h+='<li class="no">Cargando el resto de la Biblia para buscar en ella…</li>';else if(!list.length&&!R.note)h+='<li class="no">Ningún versículo coincide. Prueba con otras palabras.</li>';
+  if(miss)h+='<li class="no">Cargando el resto de la Biblia para buscar en ella…</li>';else if(!list.length&&!R.note)h+=`<li class="no">${VB[base1()].l!==VB[S.ver].l?`Las palabras se buscan en una versión de este dispositivo. Para buscar en español, carga tu copia en Aa.`:'Ningún versículo coincide. Prueba con otras palabras.'}</li>`;
   if(!R.num&&norm(q).length>=2){list.push({all:true});h+=`<li role="option" class="all" id="o${list.length-1}" data-i="${list.length-1}" aria-selected="false">Ver todos los resultados</li>`}
   box.innerHTML=h;box.scrollTop=0;box.hidden=false;$('q').setAttribute('aria-expanded',true);$('q').removeAttribute('aria-activedescendant');
   if(list[0]&&!list[0].all&&!VB[S.ver].yv)need(list[0].k).catch(()=>{});       // adelanta la carga del destino más probable
@@ -773,7 +814,7 @@ let turn=0;async function again(){
   const my=++turn;if(fly)fly.end();const a=began?anchor():null;head();if(S.view==='find')find2();else if(S.view==='save')saved();if(!a)return;
   $('rail').classList.add('busy');try{await need(a.k)}catch{}if(my!==turn)return;$('rail').classList.remove('busy');if(fly)fly.end();
   relayout(anchor());if(S.sel.size)sheet();later(()=>setTimeout(everything,900))}
-$('ver').onchange=e=>{const v=e.target.value;if(S.cmp===v)S.cmp=S.ver;S.ver=v;ls.set('ver',v);ls.set('cmp',S.cmp);again()};
+$('ver').onchange=e=>useVer(e.target.value);
 $('cmp').onchange=e=>{S.cmp=e.target.value;ls.set('cmp',S.cmp);if(S.view!=='read')view('read');again()};
 const size2=d=>{const f=clamp(S.fs+d,16,32);if(f===S.fs)return;if(fly)fly.end();const a=anchor();S.fs=f;ls.set('fs',f);relayout(a)};$('less').onclick=()=>size2(-2);$('more').onclick=()=>size2(2);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('opt').hidden){panel(false);$('aa').focus();return}if(e.target.closest('input,textarea,select')||$('dlg').open||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='Escape')S.sel.size?unsel():S.view!=='read'&&view('read');if(S.view==='read'){if(e.key==='ArrowLeft')mv(-1);if(e.key==='ArrowRight')mv(1)}});
@@ -831,13 +872,13 @@ $('yf').onsubmit=async e=>{
     }
     const y=cleanYV({key,all,on:[]}),n=y.all.find(v=>/^NBLA/i.test(v.s)||/Nueva Biblia de las Am[eé]ricas/i.test(v.t));
     if(!y.all.length){$('ym').textContent='La clave funciona, pero no tiene versiones habilitadas. Acepta la licencia de Lockman en platform.youversion.com y vuelve a conectar.';return}
-    YV=y;$('yk').value='';yvUse(n?[n.id]:[],n?.id);
+    for(const v of YV?.all||[])if(!y.all.some(x=>x.id===v.id))forget(v.id);YV=y;$('yk').value='';yvUse(n?[n.id]:[],n?.id);
     yvUI(n?'NBLA conectada. Puedes activar otras:':'La clave funciona, pero la NBLA no está habilitada. Acepta la licencia de Lockman en platform.youversion.com, desconecta y vuelve a conectar.');
   }catch(x){$('ym').textContent='YouVersion '+(x.message==='licencia'?'rechazó tu App Key. Revisa que esté bien copiada.':WHY[x.message]||'respondió con un error ('+x.message+').')}
   finally{$('yb').disabled=false}
 };
 $('yl').onchange=e=>{const id=e.target.dataset.y;if(id)yvUse(e.target.checked?[...YV.on,id]:YV.on.filter(i=>i!==id))};
-$('yx').onclick=()=>{const on=YV;yvUse([]);YV=null;ls.set('yv',null);far1.clear();why.clear();setVers(VERS.filter(v=>v.parts));head();yvUI('Desconectado. La clave se borró de este dispositivo.')};
+$('yx').onclick=()=>{const on=YV;yvUse([]);YV=null;ls.set('yv',null);far1.clear();why.clear();warm1.clear();guardados.quitar().catch(()=>{});setVers(VERS.filter(v=>v.parts));head();offNote();yvUI('Desconectado. La clave y el texto guardado se borraron de este dispositivo.')};
 yvUI();
 addEventListener('online',()=>{if(why.size){why.clear();for(const[k,e]of[...el])if(e.querySelector('[data-w]'))freshOne(k)}});
 
@@ -857,7 +898,7 @@ if('serviceWorker'in navigator&&isSecureContext){
   // versión nueva: recarga en el mismo versículo, pero nunca mientras se escribe una nota
   const fresh2=()=>{if(done)return;if(!$('sheet').hidden&&document.visibilityState==='visible'){document.addEventListener('visibilitychange',fresh2,{once:true});return}done=true;location.reload()};
   if(had)sw.addEventListener('controllerchange',fresh2);
-  sw.addEventListener('message',e=>{if(e.data?.sinConexion)$('off').textContent='La app y todas sus versiones ya funcionan sin conexión.'});
+  sw.addEventListener('message',e=>{if(e.data?.sinConexion){offNote.app=true;offNote()}});
   sw.register('sw.js',{updateViaCache:'none'}).then(r=>{const look=()=>{if(document.visibilityState==='visible'&&navigator.onLine)r.update().catch(()=>{})};document.addEventListener('visibilitychange',look);setInterval(look,18e5)}).catch(()=>{});
   if(!navigator.connection?.saveData)sw.ready.then(r=>setTimeout(()=>r.active?.postMessage('guardar-todo'),6000));
 }

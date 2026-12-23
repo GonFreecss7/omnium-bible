@@ -33,7 +33,15 @@ La app instalada se actualiza sola al volver a abrirla. `vercel.json` es opciona
 
 ## Versiones en línea (YouVersion)
 
-La NBLA y otras versiones con licencia llegan por la [API de YouVersion](https://developers.youversion.com). Cada persona pega su App Key en **Aa → Conectar NBLA y otras versiones**; queda en su dispositivo y no va en el repositorio ni en la copia de datos. El texto se pide por capítulo, al leerlo, y no se guarda: la licencia no permite descargar la Biblia. Por eso necesita internet, y la búsqueda por palabras usa una versión del dispositivo.
+La NBLA y otras versiones con licencia llegan por la [API de YouVersion](https://developers.youversion.com). Cada persona pega su App Key en **Aa → Conectar NBLA y otras versiones**; queda en su dispositivo y no va en el repositorio ni en la copia de datos.
+
+Lectura sin conexión:
+
+- **NBLA (The Lockman Foundation):** su licencia permite la descarga al dispositivo. La app guarda cada capítulo que se lee y, de a poco, el resto del libro abierto. No baja la Biblia entera de una vez: la [guía de YouVersion](https://developers.youversion.com/guides/caching) pide no hacerlo y permite 200 consultas por hora.
+- **Otras editoriales:** solo hasta el vencimiento que indica la API (`Cache-Control`).
+- Ese texto no va en la copia de datos y se borra al desconectar.
+
+La búsqueda por palabras usa una versión cargada en el dispositivo.
 
 ## Datos personales y versiones con derechos
 
@@ -43,6 +51,5 @@ Los resaltados, las notas, los colores y las versiones propias (por ejemplo, RVR
 
 ## Textos y licencias
 
-- King James Version y Reina-Valera 1909: dominio público.
-- Versión Biblia Libre: © 2022 Jonathan Gallagher, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [freebibleversion.org](https://www.freebibleversion.org). Sin sus títulos ni notas al pie.
+- King James Version: dominio público.
 - Alegreya y Alegreya Sans: SIL Open Font License 1.1 (`fonts/OFL.txt`).

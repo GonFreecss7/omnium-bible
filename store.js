@@ -2,6 +2,7 @@
 // de la versión en Claude: colección → documento → get, set y delete.
 //   m/<GEN-1-1>        resaltado y nota de un versículo      m/tema   colores
 //   v/<versión>        ficha de una versión propia           t/<versión>/<sección>   su texto
+//   y/<versión>/<n>    capítulo de una versión en línea (no va en la copia de seguridad)
 {
   const NAME = 'omnium-bible', FORMAT = 'omnium-bible', chan = 'BroadcastChannel' in self ? new BroadcastChannel(NAME) : null;
   let open = null;
@@ -41,6 +42,13 @@
     onSnapshot: (f, bad) => { subs.push(f); fire().catch(e => bad?.(e)) },
   };
   self.claude = { use: async n => n === 'user' ? { id: async () => 'local' } : n === 'db' ? (await db(), { collection: () => root }) : null };
+
+  /* ---------- capítulos de versiones en línea ---------- */
+  self.guardados = {
+    todos: async v => (await all('y/' + v + '/')).map(([k, x]) => [+k, x]),
+    poner: (v, k, x) => tx('readwrite', s => s.put(x, 'y/' + v + '/' + k)),
+    quitar: (v, k) => tx('readwrite', s => s.delete(k !== undefined ? 'y/' + v + '/' + k : range('y/' + (v ? v + '/' : '')))),
+  };
 
   /* ---------- copia de seguridad ---------- */
   const isMark = k => /^[1-3A-Z]{3}-\d{1,3}-\d{1,3}$/.test(k), isObj = x => x && typeof x === 'object' && !Array.isArray(x),
